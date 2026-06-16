@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "external_directory": {
+      "./**": "allow"
+    }
+  },
+  "default_agent": "data-scientist",
+  "instructions": [
+    "This is an interactive Dash dashboard for advanced airline data analysis.",
+    "Entry point: advanced_airline_dashboard.py",
+    "Stack: Dash, Plotly, pandas, dash-bootstrap-components.",
+    "Run with: python advanced_airline_dashboard.py",
+    "Uses Jupyter-based analysis notebooks in the repo."
+  ]
+}
