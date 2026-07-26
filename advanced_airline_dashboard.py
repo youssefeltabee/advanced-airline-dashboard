@@ -86,7 +86,7 @@ app.layout = dbc.Container([
         dbc.Col([
             html.H4('Monthly Flight Trends', className='text-center'),
             dcc.Graph(figure=px.line(
-                data.groupby('Month')['Flights'].count().reset_index(),
+                data.groupby('Month').size().reset_index(name='Flights'),
                 x='Month', y='Flights', markers=True, color_discrete_sequence=['#9b59b6']
             ).update_layout(template='plotly_white', height=350))
         ], width=6, style=card_style),
@@ -120,8 +120,9 @@ def update_carrier_chart(carriers):
     if not isinstance(carriers, list):
         carriers = [carriers]
     filtered = data[data['Carrier'].isin(carriers)]
-    fig = px.pie(filtered, values='Flights', names='DistanceGroup', title='Flights by Distance Group')
+    dist_counts = filtered.groupby('DistanceGroup').size().reset_index(name='Flights')
+    fig = px.pie(dist_counts, values='Flights', names='DistanceGroup', title='Flights by Distance Group')
     return fig.update_layout(template='plotly_white', height=400)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=False)
